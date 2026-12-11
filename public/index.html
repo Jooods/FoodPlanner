@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FoodPlanner — Peso Budget Meals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🥗</span>
+        <div>
+          <strong>FoodPlanner</strong>
+          <small>Budget meals from your store catalog</small>
+        </div>
+      </div>
+      <div id="status" class="status">Checking catalog…</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">3 meals a day · priced in pesos</p>
+        <h1>Plan meals that fit your budget, body, and allergies.</h1>
+        <p class="lede">
+          Tell us your peso budget and diet needs. We pick foods from your store list
+          and build breakfast, lunch, and dinner for every day of the week including where to find each item.
+        </p>
+      </section>
+
+      <form id="planner-form" class="planner">
+        <fieldset>
+          <legend>
+            <span class="step">1</span>
+            Budget &amp; schedule
+          </legend>
+          <p class="hint">Each day must be ₱200–₱250, so the total depends on how many days you pick.</p>
+          <div class="fields">
+            <label>
+              Number of days
+              <input id="days-input" name="days" type="number" min="1" max="14" value="7" required />
+            </label>
+            <label>
+              Total budget
+              <div class="prefix">
+                <span>₱</span>
+                <input id="budget-input" name="budget" type="number" step="1" required placeholder="1400" />
+              </div>
+              <small id="budget-range" class="range-note">For 7 days, enter ₱1400–₱1750.</small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>
+            <span class="step">2</span>
+            Diet preferences
+          </legend>
+          <p class="hint">We skip foods that match your allergy notes.</p>
+          <div class="fields">
+            <label class="wide">
+              Allergies or foods to avoid
+              <input name="allergy" type="text" placeholder="e.g. peanuts, shrimp, or none" />
+            </label>
+            <fieldset class="choice-group">
+              <legend class="choice-label">Fat preference</legend>
+              <div class="pills" role="radiogroup" aria-label="Fat preference">
+                <label class="pill">
+                  <input type="radio" name="fatPreference" value="low" />
+                  <span>Low fat</span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="fatPreference" value="mid" checked />
+                  <span>Mid fat</span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="fatPreference" value="high" />
+                  <span>High fat</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>
+            <span class="step">3</span>
+            Body stats
+          </legend>
+          <p class="hint">Used only to estimate daily calories. Nothing is saved.</p>
+          <div class="fields">
+            <label>
+              Age
+              <input name="age" type="number" min="1" max="120" required placeholder="28" />
+            </label>
+            <label>
+              Weight
+              <div class="suffix">
+                <input name="weightKg" type="number" min="1" step="0.1" required placeholder="65" />
+                <span>kg</span>
+              </div>
+            </label>
+            <label>
+              Height
+              <div class="suffix">
+                <input name="heightCm" type="number" min="50" step="0.1" required placeholder="165" />
+                <span>cm</span>
+              </div>
+            </label>
+            <label>
+              Sex 
+              <select name="sex">
+                <option value="">Prefer not to say</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn">Generate my meal plan</button>
+          
+        </div>
+      </form>
+
+      <section id="result" class="result" hidden></section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
